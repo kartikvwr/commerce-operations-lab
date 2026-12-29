@@ -17,6 +17,7 @@ No dependencies, CDN, API key, database server or build step required for the fr
 - `node test.js`: 12 unit/invariant test groups.
 - `python3 audit.py`: use SQLite to independently aggregate order and shipment data; compare SQL totals and exceptions against the browser's JavaScript results.
 - Use CSV export on the finance and logistics screens to analyze the sample data in a spreadsheet.
+- Use **Download Excel model** on the finance screen to obtain the verified three-sheet workbook (Summary, Pricing, Ledger). It includes INDEX/MATCH exact lookups, SUMIFS/COUNTIFS rollups, conditional exception flags, editable SKU/channel/discount inputs, and all 1,800 orders. The base64 asset is the XLSX byte-for-byte, decoded by the browser; to recover locally, run: `python3 -c "import base64;open(\'Commerce_Operations_Excel_Model.xlsx\',\'wb\').write(base64.b64decode(open(\'workbook.base64\').read()))"`. The workbook is a formula-based summary, not a native PivotTable.
 
 The seeded pseudorandom generator makes the demo reproducible. `model.js` contains pure calculations; `app.js` renders results and handles controls. `audit.py` contains independent SQL GROUP BY, CASE, NULLIF and aggregation checks. The input records are regenerated in memory; no data is sent to an external service.
 
